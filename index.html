@@ -1,0 +1,778 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RicardoTec - Assistencia Técnica Especializada</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #004494;
+            --dark-blue: #0a192f;
+            --accent-red: #d90429;
+            --cyan-accent: #00d2ff;
+            --light-bg: #f4f7fb;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --whatsapp-green: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Header Info Bar */
+        .top-bar {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        .top-bar-info span {
+            margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-box {
+            background: linear-gradient(135deg, var(--accent-red), var(--primary-blue));
+            color: white;
+            font-weight: 800;
+            font-size: 1.8rem;
+            padding: 5px 12px;
+            border-radius: 8px;
+            letter-spacing: -1px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--accent-red);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        .btn-header {
+            background-color: var(--whatsapp-green);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10,25,47,0.95), rgba(0,68,148,0.9)), url('https://images.unsplash.com/photo-1588702547919-26089e690ecc?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            color: var(--cyan-accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-red);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #b80323;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--dark-blue);
+        }
+
+        /* Banner Promocional / Alerta */
+        .alert-banner {
+            background-color: #fff3cd;
+            border-left: 6px solid #ffecb5;
+            color: #856404;
+            padding: 20px 5%;
+            margin: 30px auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .alert-banner h3 {
+            font-size: 1.2rem;
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Features Highlights */
+        .highlights {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .highlight-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-bottom: 4px solid var(--primary-blue);
+            transition: transform 0.3s;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .highlight-box i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark-blue);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-red);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .service-header {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-header i {
+            font-size: 2rem;
+            color: var(--cyan-accent);
+        }
+
+        .service-body {
+            padding: 25px;
+        }
+
+        .service-body ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .service-body ul li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+        }
+
+        .service-body ul li i {
+            color: var(--whatsapp-green);
+        }
+
+        /* About Section */
+        .about {
+            background-color: white;
+            padding: 60px 5%;
+            margin-top: 60px;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .badge-item {
+            background-color: var(--light-bg);
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Contact & Location Section */
+        .contact-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 5%;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            font-size: 1.4rem;
+            color: var(--cyan-accent);
+            margin-top: 3px;
+        }
+
+        .cta-box {
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .cta-box h4 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-box p {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .btn-whatsapp-large {
+            background-color: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-whatsapp-large:hover {
+            transform: scale(1.05);
+            background-color: #20ba5a;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 10000;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px 5%;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            .nav-links {
+                display: none; /* Em um site de produção, adicionar toggle de menu mobile */
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div class="top-bar-info">
+            <span><i class="fa-solid fa-location-dot"></i> Rua Marcos Albino Rafael, 188 - Centro, Sumé - PB</span>
+            <span><i class="fa-solid fa-clock"></i> Atendimento Rápido e Eficiente</span>
+        </div>
+        <div class="top-bar-info">
+            <span><i class="fa-solid fa-shield-halved"></i> Assistencia Tecnica Especializada</span>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <div class="logo-box">R</div>
+                <div class="logo-text">
+                    <h1>RICARDO TEC</h1>
+                    <span>Soluções em Informática</span>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a href="https://wa.me/5583991830318?text=Olá,%20gostaria%20de%20um%20orçamento!" target="_blank" class="btn-header">
+                <i class="fa-brands fa-whatsapp"></i> (83) 9.9183-0318
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <span class="hero-tag">Assistência Técnica Especializada</span>
+            <h2>Tecnologia que Funciona. <span>Sempre!</span></h2>
+            <p>Sua tecnologia travou? A gente resolve! Atendimento presencial e remoto com rapidez, e confiança que seu equipamento precisa.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/5583991830318?text=Olá,%20preciso%20de%20assistência%20técnica!" target="_blank" class="btn-primary">
+                    <i class="fa-brands fa-whatsapp"></i> Solicitar Orçamento Grátis
+                </a>
+                <a href="#servicos" class="btn-secondary">Ver Todos os Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alert / Promocional Banner -->
+    <div class="alert-banner">
+        <div>
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> Notebook lento ou Impressora parou? Entre ja em contato com nossos tecnicos por aqui que resolvemos seu problema !</h3>
+            <p>Não perca tempo nem trabalhos importantes. Realizamos manutenção preventiva e corretiva completa!</p>
+        </div>
+        <a href="https://wa.me/5583991830318?text=Meu%20equipamento%20está%20com%20defeito,%20pode%20me%20ajudar?" target="_blank" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+            Falar com Técnico agora!
+        </a>
+    </div>
+
+    <!-- Highlights Grid -->
+    <section class="highlights">
+        <div class="highlight-box">
+            <i class="fa-solid fa-bolt"></i>
+            <h4>Atendimento Rápido</h4>
+            <p>Diagnóstico ágil e solução eficiente para minimizar seu tempo sem equipamento.</p>
+        </div>
+        <div class="highlight-box">
+            <i class="fa-solid fa-shield-check"></i>
+            <h4>Segurança para seus Dados</h4>
+            <p>Seus arquivos e dados pessoais tratados com total sigilo e proteção.</p>
+        </div>
+        <div class="highlight-box">
+            <i class="fa-solid fa-award"></i>
+            <h4>Qualidade Comprovada</h4>
+            <p>Serviço com garantia e clientes 100% satisfeitos em Sumé e região.</p>
+        </div>
+        <div class="highlight-box">
+            <i class="fa-solid fa-headset"></i>
+            <h4>Suporte Remoto e Presencial</h4>
+            <p>Atendemos você onde for mais conveniente e necessário.</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="servicos">
+        <div class="section-title">
+            <h2>Nossos Serviços</h2>
+        </div>
+        <div class="services-grid">
+            
+            <!-- Card 1: Notebooks e Desktops -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fa-solid fa-laptop-medical"></i>
+                    <div>
+                        <h3>Notebooks & Desktops</h3>
+                        <p style="font-size:0.85rem; color:#cbd5e1;">Manutenção Completa</p>
+                    </div>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Formatação e Configuração de Sistemas</li>
+                        <li><i class="fa-solid fa-check"></i> Limpeza Interna e Otimização de Desempenho</li>
+                        <li><i class="fa-solid fa-check"></i> Instalação de Programas e Antivírus</li>
+                        <li><i class="fa-solid fa-check"></i> Remoção de Vírus e Malware</li>
+                    </ul>
+                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20orçamento%20para%20Notebook/Desktop" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                </div>
+            </div>
+
+            <!-- Card 2: Impressoras -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fa-solid fa-print"></i>
+                    <div>
+                        <h3>Manutenção em Impressoras</h3>
+                        <p style="font-size:0.85rem; color:#cbd5e1;">Laser, Jato de Tinta e Térmicas</p>
+                    </div>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Manutenção em Impressoras Laser</li>
+                        <li><i class="fa-solid fa-check"></i> Manutenção em Jato de Tinta / Tanque</li>
+                        <li><i class="fa-solid fa-check"></i> Impressoras Térmicas e Fiscais</li>
+                        <li><i class="fa-solid fa-check"></i> Desentupimento de Cabeça de Impressão</li>
+                        <li><i class="fa-solid fa-check"></i> Ajustes de Tracionador e Cabeamento</li>
+                    </ul>
+                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20orçamento%20para%20Impressora" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                </div>
+            </div>
+
+            <!-- Card 3: Suporte Técnico & Consultoria -->
+            <div class="service-card">
+                <div class="service-header">
+                    <i class="fa-solid fa-headset"></i>
+                    <div>
+                        <h3>Suporte Técnico</h3>
+                        <p style="font-size:0.85rem; color:#cbd5e1;">Preventiva e Corretiva</p>
+                    </div>
+                </div>
+                <div class="service-body">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Atendimento Remoto Rápido</li>
+                        <li><i class="fa-solid fa-check"></i> Atendimento Presencial / Domiciliar</li>
+                        <li><i class="fa-solid fa-check"></i> Manutenção Preventiva para Empresas</li>
+                        <li><i class="fa-solid fa-check"></i> Montagem e Upgrade de Computadores</li>
+                        <li><i class="fa-solid fa-check"></i> Backup e Recuperação de Arquivos</li>
+                    </ul>
+                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20informações%20sobre%20Suporte%20Técnico" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="sobre">
+        <div class="about-container">
+            <div>
+                <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80" alt="Bancada de Manutenção" style="width: 100%; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+            </div>
+            <div class="about-text">
+                <h2>Sua Tecnologia em Boas Mãos!</h2>
+                <p>A <strong>RICARDO TEC</strong> é referência em Sumé - PB na prestação de serviços e soluções em informática. Atuamos com manutenção preventiva e corretiva para desktops, notebooks e impressoras de todas as marcas e modelos.</p>
+                <p>Nossa missão é garantir que seus computadores e equipamentos de trabalho funcionem com máxima velocidade, estabilidade e segurança. Seja para sua casa ou para sua empresa, oferecemos um suporte técnico transparente e eficiente.</p>
+                <div class="badges">
+                    <div class="badge-item"><i class="fa-solid fa-user-check"></i> Técnicos Especializados</div>
+                    <div class="badge-item"><i class="fa-solid fa-shield-check"></i> Serviço com Profissionalismo </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Banner -->
+    <section class="contact-section" id="contato">
+        <div class="contact-card">
+            <div class="contact-info">
+                <h3>Entre em Contato</h3>
+                <p style="margin-bottom: 20px; color: #cbd5e1;">Estamos prontos para atender você e resolver qualquer problema com seu computador ou impressora.</p>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>Telefone / WhatsApp:</strong><br>
+                        (83) 9.9183-0318
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Endereço:</strong><br>
+                        Rua Marcos Albino Rafael, Nº 188 - Centro<br>
+                        Sumé - PB
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <strong>Horário de Atendimento:</strong><br>
+                        Segunda a Sexta em horário comercial
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-box">
+                <i class="fa-brands fa-whatsapp" style="font-size: 3rem; color: var(--whatsapp-green); margin-bottom: 15px;"></i>
+                <h4>Precisa de ajuda agora?</h4>
+                <p>Clique no botão abaixo para iniciar uma conversa direta pelo WhatsApp.</p>
+                <a href="https://wa.me/5583991830318?text=Olá!%20Encontrei%20o%20site%20da%20RicardoTec%20e%20gostaria%20de%20um%20atendimento." target="_blank" class="btn-whatsapp-large">
+                    Iniciar Conversa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5583991830318?text=Olá!%20Vim%20pelo%20site%20e%20preciso%20de%20suporte." class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 RICARDO TEC - Soluções em Informática e Suporte Técnico. Sumé - PB.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px; color: #64748b;">RICARDO TEC • SUA TECNOLOGIA EM BOAS MÃOS!</p>
+    </footer>
+
+</body>
+</html>
+index.html
+Exibindo index.html.
