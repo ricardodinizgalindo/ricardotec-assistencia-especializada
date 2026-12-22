@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RicardoTec - Assistencia Técnica Especializada</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <!-- Google Fonts & FontAwesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -273,10 +275,10 @@
         footer p:last-child{color:#6f87ab!important;letter-spacing:1.4px;font-weight:600}
 
 
-        /* Artes promocionais */
+        /* Vídeos promocionais */
         .artes{max-width:1240px;margin:48px auto 0;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
         .artes figure{margin:0}
-        .artes img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+        .artes video{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
         /* Vídeo */
         .video-section{max-width:1240px;margin:0 auto;padding:72px 5% 0}
         .video-wrap{max-width:720px;margin:0 auto}
@@ -380,13 +382,17 @@
     </section>
 
 
-    <!-- Artes promocionais -->
-    <section class="artes" aria-label="Artes promocionais Ricardo Tec">
+    <!-- Vídeos promocionais -->
+    <section class="artes" aria-label="Vídeos Ricardo Tec">
         <figure>
-            <img src="arte-tecnologia-funciona.jpg" alt="Ricardo Tec — Tecnologia que funciona. Sempre. Assistência técnica especializada" loading="lazy" width="1080" height="1080">
+            <video controls preload="metadata" playsinline poster="video-dicas-1-poster.jpg" aria-label="Vídeo de dicas de informática Ricardo Tec">
+                <source src="video-dicas-1.mp4" type="video/mp4">
+            </video>
         </figure>
         <figure>
-            <img src="arte-reinvente-computador.jpg" alt="Não jogue fora, reinvente seu computador antigo — troca de HD por SSD" loading="lazy" width="1024" height="1050">
+            <video controls preload="metadata" playsinline poster="video-comandos-secretos-poster.jpg" aria-label="Vídeo 3 comandos secretos Ricardo Tec">
+                <source src="video-comandos-secretos.mp4" type="video/mp4">
+            </video>
         </figure>
     </section>
 
