@@ -651,6 +651,15 @@
             <a href="https://www.instagram.com/ricardotec.suport/" target="_blank" rel="noopener" aria-label="Instagram Ricardo Tec" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,212,255,.55);color:#00d4ff;font-size:1.25rem;text-decoration:none;"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://www.facebook.com/ricardodinizgalindo" target="_blank" rel="noopener" aria-label="Facebook Ricardo Tec" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,212,255,.55);color:#00d4ff;font-size:1.25rem;text-decoration:none;"><i class="fa-brands fa-facebook-f"></i></a>
         </div>
+        <p style="margin-top:12px;font-weight:700;color:#dff4ff;"><i class="fa-solid fa-eye" style="color:var(--cyan);"></i> Visitas ao site desde 22/12/2026: <span id="contadorVisitas">…</span></p>
+        <script>
+            (function(){
+                fetch('https://api.counterapi.dev/v1/ricardotec-site/visitas/up')
+                    .then(function(r){return r.json();})
+                    .then(function(d){document.getElementById('contadorVisitas').textContent=(d.count||d.value||0).toLocaleString('pt-BR');})
+                    .catch(function(){document.getElementById('contadorVisitas').textContent='—';});
+            })();
+        </script>
         <p>&copy; 2026 RICARDO TEC - Soluções em Informática e Suporte Técnico. Sumé - PB.</p>
         <p style="font-size: 0.8rem; margin-top: 5px; color: #64748b;">RICARDO TEC • SUA TECNOLOGIA EM BOAS MÃOS!</p>
     </footer>
