@@ -272,6 +272,23 @@
         }
         footer p:last-child{color:#6f87ab!important;letter-spacing:1.4px;font-weight:600}
 
+
+        /* Artes promocionais */
+        .artes{max-width:1240px;margin:48px auto 0;padding:0 5%;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+        .artes figure{margin:0}
+        .artes img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+        /* Vídeo */
+        .video-section{max-width:1240px;margin:0 auto;padding:72px 5% 0}
+        .video-wrap{max-width:720px;margin:0 auto}
+        .video-wrap video{width:100%;height:auto;display:block;aspect-ratio:1/1;background:#000;border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow)}
+        /* Rádio */
+        .radio-player{position:fixed;left:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:12px;background:rgba(7,20,43,.92);border:1px solid var(--border);border-radius:999px;padding:9px 18px 9px 9px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+        .radio-btn{width:46px;height:46px;border:none;border-radius:50%;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 20px rgba(0,210,255,.35);transition:.25s}
+        .radio-btn:hover{transform:scale(1.07)}
+        .radio-player a{color:#dff4ff;text-decoration:none;font-weight:700;font-size:.92rem;line-height:1.25}
+        .radio-player a:hover{color:var(--cyan)}
+        .radio-player small{display:block;color:var(--muted);font-weight:600;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase}
+
         /* Responsivo */
         @media (max-width:1024px){
             nav{flex-wrap:wrap;justify-content:center}
@@ -291,6 +308,10 @@
             .hero{padding:72px 6% 68px}
             .alert-banner{padding:24px 22px}
             .alert-banner .btn-primary{width:100%}
+            .artes{grid-template-columns:1fr;gap:22px;margin-top:36px}
+            .video-section{padding-top:56px}
+            .radio-player{left:14px;bottom:14px;padding:7px 14px 7px 7px}
+            .radio-btn{width:42px;height:42px}
             .services{padding-top:64px}
             .services-grid{grid-template-columns:1fr}
             .about{padding:64px 6% 84px}
@@ -356,6 +377,17 @@
                 <a href="#servicos" class="btn-secondary">Ver Todos os Serviços</a>
             </div>
         </div>
+    </section>
+
+
+    <!-- Artes promocionais -->
+    <section class="artes" aria-label="Artes promocionais Ricardo Tec">
+        <figure>
+            <img src="arte-tecnologia-funciona.jpg" alt="Ricardo Tec — Tecnologia que funciona. Sempre. Assistência técnica especializada" loading="lazy" width="1080" height="1080">
+        </figure>
+        <figure>
+            <img src="arte-reinvente-computador.jpg" alt="Não jogue fora, reinvente seu computador antigo — troca de HD por SSD" loading="lazy" width="1024" height="1050">
+        </figure>
     </section>
 
     <!-- Alert / Promocional Banner -->
@@ -465,6 +497,16 @@
         </div>
     </section>
 
+
+    <!-- Vídeo de manutenção -->
+    <section class="video-section" aria-label="Vídeo de manutenção Ricardo Tec">
+        <div class="video-wrap">
+            <video controls preload="metadata" poster="video-manutencao-poster.jpg" aria-label="Vídeo de manutenção e limpeza de computador">
+                <source src="video-manutencao.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
     <!-- About Section -->
     <section class="about" id="sobre">
         <div class="about-container">
@@ -500,14 +542,6 @@
                 </div>
 
                 <div class="info-item">
-                    <i class="fa-solid fa-location-dot"></i>
-                    <div>
-                        <strong>Endereço:</strong><br>
-                        Sumé - PB
-                    </div>
-                </div>
-
-                <div class="info-item">
                     <i class="fa-solid fa-clock"></i>
                     <div>
                         <strong>Horário de Atendimento:</strong><br>
@@ -531,6 +565,24 @@
     <a href="https://wa.me/5583991830318?text=Olá!%20Vim%20pelo%20site%20e%20preciso%20de%20suporte." class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+
+    <!-- Rádio Inspira FM -->
+    <div class="radio-player">
+        <button class="radio-btn" id="radioBtn" type="button" aria-label="Ouvir a Inspira FM ao vivo"><i class="fa-solid fa-play" id="radioIcon"></i></button>
+        <a href="https://inspirafm.com.br/" target="_blank" rel="noopener">Inspira FM 97.7<small>Ao vivo</small></a>
+        <audio id="radioAudio" preload="none" src="https://stm28.xcast.com.br:8334/stream"></audio>
+    </div>
+    <script>
+        (function(){
+            var btn=document.getElementById('radioBtn'),icon=document.getElementById('radioIcon'),audio=document.getElementById('radioAudio');
+            btn.addEventListener('click',function(){
+                if(audio.paused){audio.play();icon.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pausar a Inspira FM');}
+                else{audio.pause();icon.className='fa-solid fa-play';btn.setAttribute('aria-label','Ouvir a Inspira FM ao vivo');}
+            });
+            audio.addEventListener('error',function(){icon.className='fa-solid fa-play';});
+        })();
+    </script>
 
     <!-- Footer -->
     <footer>
