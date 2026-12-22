@@ -404,25 +404,37 @@
             <video id="videoDicas" autoplay muted loop playsinline preload="auto" poster="video-dicas-1-poster.jpg" aria-label="Vídeo de dicas de informática Ricardo Tec">
                 <source src="video-dicas-1.mp4" type="video/mp4">
             </video>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+                <button id="btnSom1" type="button" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-volume-xmark"></i> Ativar som</button>
+                <button id="btnPlay1" type="button" style="background:rgba(13,32,64,.9);color:#fff;border:1px solid var(--border);border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-pause"></i> Pausar</button>
+            </div>
         </figure>
         <figure>
             <video id="videoComandos" autoplay muted loop playsinline preload="auto" poster="video-comandos-secretos-poster.jpg" aria-label="Vídeo 3 comandos secretos Ricardo Tec">
                 <source src="video-comandos-secretos.mp4" type="video/mp4">
             </video>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+                <button id="btnSom2" type="button" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-volume-xmark"></i> Ativar som</button>
+                <button id="btnPlay2" type="button" style="background:rgba(13,32,64,.9);color:#fff;border:1px solid var(--border);border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-pause"></i> Pausar</button>
+            </div>
         </figure>
-        <div style="grid-column:1/-1;text-align:center;">
-            <button id="btnSomVideos" type="button" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border:none;border-radius:999px;padding:12px 26px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,210,255,.35);"><i class="fa-solid fa-volume-xmark"></i> Ativar som</button>
-        </div>
     </section>
     <script>
         (function(){
-            var btn=document.getElementById('btnSomVideos');
-            var vids=[document.getElementById('videoDicas'),document.getElementById('videoComandos')];
-            btn.addEventListener('click',function(){
-                var ativar=vids[0].muted;
-                vids.forEach(function(v){v.muted=!ativar;if(ativar)v.play();});
-                btn.innerHTML=ativar?'<i class="fa-solid fa-volume-high"></i> Desativar som':'<i class="fa-solid fa-volume-xmark"></i> Ativar som';
-            });
+            function setup(videoId,btnSomId,btnPlayId){
+                var v=document.getElementById(videoId),bs=document.getElementById(btnSomId),bp=document.getElementById(btnPlayId);
+                bs.addEventListener('click',function(){
+                    v.muted=!v.muted;
+                    if(!v.muted)v.play();
+                    bs.innerHTML=v.muted?'<i class="fa-solid fa-volume-xmark"></i> Ativar som':'<i class="fa-solid fa-volume-high"></i> Desativar som';
+                });
+                bp.addEventListener('click',function(){
+                    if(v.paused){v.play();bp.innerHTML='<i class="fa-solid fa-pause"></i> Pausar';}
+                    else{v.pause();bp.innerHTML='<i class="fa-solid fa-play"></i> Continuar';}
+                });
+            }
+            setup('videoDicas','btnSom1','btnPlay1');
+            setup('videoComandos','btnSom2','btnPlay2');
         })();
     </script>
 
