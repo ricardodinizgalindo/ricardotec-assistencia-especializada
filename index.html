@@ -571,20 +571,33 @@
     </a>
 
 
-    <!-- Rádio Inspira FM -->
-    <div class="radio-player">
-        <button class="radio-btn" id="radioBtn" type="button" aria-label="Ouvir a Inspira FM ao vivo"><i class="fa-solid fa-play" id="radioIcon"></i></button>
-        <a href="https://inspirafm.com.br/" target="_blank" rel="noopener">Inspira FM 97.7<small>Ao vivo</small></a>
-        <audio id="radioAudio" preload="none" src="https://stm28.xcast.com.br:8334/stream"></audio>
+    <!-- Rádios ao vivo -->
+    <div style="position:fixed;left:22px;bottom:22px;z-index:9999;display:flex;flex-direction:column;gap:10px;">
+        <div class="radio-player" style="position:static;">
+            <button class="radio-btn" id="radioBtn" type="button" aria-label="Ouvir a Inspira FM ao vivo"><i class="fa-solid fa-play" id="radioIcon"></i></button>
+            <a href="https://inspirafm.com.br/" target="_blank" rel="noopener">Inspira FM 97.7<small>Ao vivo</small></a>
+            <audio id="radioAudio" preload="none" src="https://stm28.xcast.com.br:8334/stream"></audio>
+        </div>
+        <div class="radio-player" style="position:static;">
+            <button class="radio-btn" id="radioBtn2" type="button" aria-label="Ouvir a 95 FM Sumé ao vivo"><i class="fa-solid fa-play" id="radioIcon2"></i></button>
+            <a href="https://www.95fmsume.com.br/" target="_blank" rel="noopener">95 FM Sumé<small>Ao vivo</small></a>
+            <audio id="radioAudio2" preload="none" src="https://8101.brasilstream.com.br/stream"></audio>
+        </div>
     </div>
     <script>
         (function(){
-            var btn=document.getElementById('radioBtn'),icon=document.getElementById('radioIcon'),audio=document.getElementById('radioAudio');
-            btn.addEventListener('click',function(){
-                if(audio.paused){audio.play();icon.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pausar a Inspira FM');}
-                else{audio.pause();icon.className='fa-solid fa-play';btn.setAttribute('aria-label','Ouvir a Inspira FM ao vivo');}
-            });
-            audio.addEventListener('error',function(){icon.className='fa-solid fa-play';});
+            function setup(btnId,iconId,audioId,name){
+                var btn=document.getElementById(btnId),icon=document.getElementById(iconId),audio=document.getElementById(audioId);
+                btn.addEventListener('click',function(){
+                    document.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause();});
+                    document.querySelectorAll('.radio-btn i').forEach(function(i){if(i!==icon)i.className='fa-solid fa-play';});
+                    if(audio.paused){audio.play();icon.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pausar a '+name);}
+                    else{audio.pause();icon.className='fa-solid fa-play';btn.setAttribute('aria-label','Ouvir a '+name+' ao vivo');}
+                });
+                audio.addEventListener('error',function(){icon.className='fa-solid fa-play';});
+            }
+            setup('radioBtn','radioIcon','radioAudio','Inspira FM');
+            setup('radioBtn2','radioIcon2','radioAudio2','95 FM Sumé');
         })();
     </script>
 
