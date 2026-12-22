@@ -383,16 +383,30 @@
     <!-- Vídeos promocionais -->
     <section class="artes" aria-label="Vídeos Ricardo Tec">
         <figure>
-            <video controls preload="metadata" playsinline poster="video-dicas-1-poster.jpg" aria-label="Vídeo de dicas de informática Ricardo Tec">
+            <video id="videoDicas" autoplay muted loop playsinline preload="auto" poster="video-dicas-1-poster.jpg" aria-label="Vídeo de dicas de informática Ricardo Tec">
                 <source src="video-dicas-1.mp4" type="video/mp4">
             </video>
         </figure>
         <figure>
-            <video controls preload="metadata" playsinline poster="video-comandos-secretos-poster.jpg" aria-label="Vídeo 3 comandos secretos Ricardo Tec">
+            <video id="videoComandos" autoplay muted loop playsinline preload="auto" poster="video-comandos-secretos-poster.jpg" aria-label="Vídeo 3 comandos secretos Ricardo Tec">
                 <source src="video-comandos-secretos.mp4" type="video/mp4">
             </video>
         </figure>
+        <div style="grid-column:1/-1;text-align:center;">
+            <button id="btnSomVideos" type="button" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border:none;border-radius:999px;padding:12px 26px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,210,255,.35);"><i class="fa-solid fa-volume-xmark"></i> Ativar som</button>
+        </div>
     </section>
+    <script>
+        (function(){
+            var btn=document.getElementById('btnSomVideos');
+            var vids=[document.getElementById('videoDicas'),document.getElementById('videoComandos')];
+            btn.addEventListener('click',function(){
+                var ativar=vids[0].muted;
+                vids.forEach(function(v){v.muted=!ativar;if(ativar)v.play();});
+                btn.innerHTML=ativar?'<i class="fa-solid fa-volume-high"></i> Desativar som':'<i class="fa-solid fa-volume-xmark"></i> Ativar som';
+            });
+        })();
+    </script>
 
     <!-- Alert / Promocional Banner -->
     <div class="alert-banner">
