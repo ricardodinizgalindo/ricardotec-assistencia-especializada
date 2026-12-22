@@ -549,9 +549,20 @@
     <!-- Vídeo de manutenção -->
     <section class="video-section" aria-label="Vídeo de manutenção Ricardo Tec">
         <div class="video-wrap">
-            <video controls preload="metadata" poster="video-manutencao-poster.jpg" aria-label="Vídeo de manutenção e limpeza de computador">
+            <video id="videoManutencao" autoplay muted loop playsinline preload="auto" poster="video-manutencao-poster.jpg" aria-label="Vídeo de manutenção e limpeza de computador">
                 <source src="video-manutencao.mp4" type="video/mp4">
             </video>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+                <button id="btnSom3" type="button" style="background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;border:none;border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-volume-xmark"></i> Ativar som</button>
+                <button id="btnPlay3" type="button" style="background:rgba(13,32,64,.9);color:#fff;border:1px solid var(--border);border-radius:999px;padding:10px 22px;font-weight:800;cursor:pointer;"><i class="fa-solid fa-pause"></i> Pausar</button>
+            </div>
+            <script>
+                (function(){
+                    var v=document.getElementById('videoManutencao'),bs=document.getElementById('btnSom3'),bp=document.getElementById('btnPlay3');
+                    bs.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted)v.play();bs.innerHTML=v.muted?'<i class="fa-solid fa-volume-xmark"></i> Ativar som':'<i class="fa-solid fa-volume-high"></i> Desativar som';});
+                    bp.addEventListener('click',function(){if(v.paused){v.play();bp.innerHTML='<i class="fa-solid fa-pause"></i> Pausar';}else{v.pause();bp.innerHTML='<i class="fa-solid fa-play"></i> Continuar';}});
+                })();
+            </script>
         </div>
     </section>
 
