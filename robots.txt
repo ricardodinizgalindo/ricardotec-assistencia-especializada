@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ricardodinizgalindo.github.io/ricardotec-assistencia-especializada/sitemap.xml
