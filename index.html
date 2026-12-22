@@ -654,7 +654,7 @@
         <p style="margin-top:12px;font-weight:700;color:#dff4ff;"><i class="fa-solid fa-eye" style="color:var(--cyan);"></i> Visitas ao site desde 22/12/2026: <span id="contadorVisitas">…</span></p>
         <script>
             (function(){
-                fetch('https://api.counterapi.dev/v1/ricardotec-site/visitas/up')
+                fetch('https://abacus.jasoncameron.dev/hit/ricardotec-site/visitas')
                     .then(function(r){return r.json();})
                     .then(function(d){document.getElementById('contadorVisitas').textContent=(d.count||d.value||0).toLocaleString('pt-BR');})
                     .catch(function(){document.getElementById('contadorVisitas').textContent='—';});
