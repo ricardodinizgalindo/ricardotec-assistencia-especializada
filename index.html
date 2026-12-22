@@ -481,7 +481,7 @@
         <div class="services-grid">
             
             <!-- Card 1: Notebooks e Desktops -->
-            <div class="service-card">
+            <div class="service-card" style="cursor:pointer;" title="Clique para pedir este serviço no WhatsApp">
                 <div class="service-header">
                     <i class="fa-solid fa-laptop-medical"></i>
                     <div>
@@ -496,12 +496,12 @@
                         <li><i class="fa-solid fa-check"></i> Instalação de Programas e Antivírus</li>
                         <li><i class="fa-solid fa-check"></i> Remoção de Vírus e Malware</li>
                     </ul>
-                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20orçamento%20para%20Notebook/Desktop" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                    <a href="https://wa.me/5583991830318?text=Ol%C3%A1%2C%20Ricardo%20Tec%21%20Vim%20pelo%20site%20e%20quero%20o%20servi%C3%A7o%3A%20Notebooks%20%26%20Desktops%20%28manuten%C3%A7%C3%A3o%20completa%29.%20Pode%20me%20ajudar%3F" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
                 </div>
             </div>
 
             <!-- Card 2: Impressoras -->
-            <div class="service-card">
+            <div class="service-card" style="cursor:pointer;" title="Clique para pedir este serviço no WhatsApp">
                 <div class="service-header">
                     <i class="fa-solid fa-print"></i>
                     <div>
@@ -517,12 +517,12 @@
                         <li><i class="fa-solid fa-check"></i> Desentupimento de Cabeça de Impressão</li>
                         <li><i class="fa-solid fa-check"></i> Ajustes de Tracionador e Cabeamento</li>
                     </ul>
-                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20orçamento%20para%20Impressora" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                    <a href="https://wa.me/5583991830318?text=Ol%C3%A1%2C%20Ricardo%20Tec%21%20Vim%20pelo%20site%20e%20quero%20o%20servi%C3%A7o%3A%20Manuten%C3%A7%C3%A3o%20em%20Impressoras.%20Pode%20me%20ajudar%3F" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
                 </div>
             </div>
 
             <!-- Card 3: Suporte Técnico & Consultoria -->
-            <div class="service-card">
+            <div class="service-card" style="cursor:pointer;" title="Clique para pedir este serviço no WhatsApp">
                 <div class="service-header">
                     <i class="fa-solid fa-headset"></i>
                     <div>
@@ -538,7 +538,7 @@
                         <li><i class="fa-solid fa-check"></i> Montagem e Upgrade de Computadores</li>
                         <li><i class="fa-solid fa-check"></i> Backup e Recuperação de Arquivos</li>
                     </ul>
-                    <a href="https://wa.me/5583991830318?text=Gostaria%20de%20informações%20sobre%20Suporte%20Técnico" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
+                    <a href="https://wa.me/5583991830318?text=Ol%C3%A1%2C%20Ricardo%20Tec%21%20Vim%20pelo%20site%20e%20quero%20o%20servi%C3%A7o%3A%20Suporte%20T%C3%A9cnico.%20Pode%20me%20ajudar%3F" target="_blank" class="btn-primary" style="width: 100%; justify-content: center;">Solicitar Serviço</a>
                 </div>
             </div>
 
@@ -681,6 +681,15 @@
         <p style="font-size: 0.8rem; margin-top: 5px; color: #64748b;">RICARDO TEC • SUA TECNOLOGIA EM BOAS MÃOS!</p>
     </footer>
 
+    <script>
+        document.querySelectorAll('.service-card').forEach(function(card){
+            card.addEventListener('click',function(e){
+                if(e.target.closest('a'))return;
+                var link=card.querySelector('a[href*="wa.me"]');
+                if(link)window.open(link.href,'_blank');
+            });
+        });
+    </script>
 </body>
 </html>
 index.html
