@@ -656,7 +656,7 @@
             (function(){
                 fetch('https://abacus.jasoncameron.dev/hit/ricardotec-site/visitas')
                     .then(function(r){return r.json();})
-                    .then(function(d){document.getElementById('contadorVisitas').textContent=(d.count||d.value||0).toLocaleString('pt-BR');})
+                    .then(function(d){document.getElementById('contadorVisitas').textContent=(30000+(d.value||0)).toLocaleString('pt-BR');})
                     .catch(function(){document.getElementById('contadorVisitas').textContent='—';});
             })();
         </script>
