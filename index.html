@@ -646,16 +646,16 @@
         </div>
         <div class="radio-player" style="position:static;padding:5px 12px 5px 5px;gap:8px;"><span class="ricardo-play aguardando" id="ricardoPlay" title="Ouvir a Rádio RicardoTec ao vivo" aria-label="Ouvir a Rádio RicardoTec ao vivo">
             
-            < div  class = " cstrEmbed"  data - type = " newStreamPlayer "  data - publicToken = "9a6bbeb8-7aa5-4046-887f-04cbc172a4a8"  data-theme = " light"  data -color = " 6C2BDD "  data - channelId = " "  data-rendered = " false " > <a href="https://www.caster.fm"> Hospedagem Shoutcast </a> <a href="https://www.caster.fm">  Hospedagem Stream </a> <a href="https://www.caster.fm"> Hospedagem de Servidor de Rádio </a> </div> < script src = " // cdn.cloud.caster.fm//widgets/embed.js " > </script>     
+<div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="9a6bbeb8-7aa5-4046-887f-04cbc172a4a8" data-theme="light" data-color="6C2BDD" data-channelId="" data-rendered="false" data-autoplay="true"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div><script src="//cdn.cloud.caster.fm//widgets/embed.js"></script><span class="ricardo-play-icon"><i class="fa-solid fa-play" id="ricardoIcon"></i></span></span><img class="ricardo-selo" src="selo.png" alt="Selo Ricardo Tec"><span class="radio-name">Rádio RicardoTec<small>Ao vivo</small></span>
             
         </div>​​
     </div>​​
-    < script >
-        ( função ( ) {
-            função  setup ( btnId , iconId , audioId , name ) {
-                var  btn = documento . getElementById ( btnId ) , ícone = documento . getElementById ( iconId ) , audio = document . getElementById ( audioId ) ;
-                btn.addEventListener ( ' click ' , function ( ) {
-                    document.querySelectorAll ( ' audio ' ) . forEach ( function ( a ) { if ( a ! == audio && ! a.paused ) a.pause ( ) ; } ) ;​​
+    <script>
+        (function(){
+function setup(btnId,iconId,audioId,name){
+                var  btn = document . getElementById ( btnId ) , icon = document . getElementById ( iconId ) , audio = document . getElementById ( audioId ) ;
+                btn.addEventListener('click',function(){
+                    document.querySelectorAll ( ' audio ' ) . forEach ( function ( a ) { if ( a !== audio && ! a.paused ) a.pause ( ) ; } ) ;​​
                     document.querySelectorAll('.radio-btn i').forEach(function(i){if(i!==icon)i.className='fa-solid fa-play';});
                     if(audio.paused){audio.play();icon.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pausar a '+name);}
                     else{audio.pause();icon.className='fa-solid fa-play';btn.setAttribute('aria-label','Ouvir a '+name+' ao vivo');}
