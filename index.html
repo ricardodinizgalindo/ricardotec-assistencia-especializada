@@ -305,7 +305,7 @@
         .radio-btn:hover{transform:scale(1.07)}
         .radio-player a{color:#dff4ff;text-decoration:none;font-weight:700;font-size:.92rem;line-height:1.25}
         .radio-player a:hover{color:var(--cyan)}
-        .radio-player small{display:block;color:var(--muted);font-weight:600;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase}
+        .radio-player small{display:block;color:var(--muted);font-weight:600;font-size:.74rem;letter-spacing:.6px;text-transform:uppercase}         .radio-name{color:#fff;font-weight:700;font-size:.82rem;line-height:1.2;white-space:nowrap}         .ricardo-play{position:relative;width:38px;height:38px;border-radius:50%;overflow:hidden;flex:0 0 auto;cursor:pointer;box-shadow:0 8px 20px rgba(0,180,255,.35)}         .ricardo-play .cstrEmbed{position:absolute;left:-134px;top:-244px;width:282px;height:285px}         .ricardo-play iframe{width:282px !important;height:285px !important;border:0}         .ricardo-play-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#00d4ff,#0077ff);color:#fff;font-size:1rem;pointer-events:none}         .ricardo-selo{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(0,212,255,.55);flex:0 0 auto}         @keyframes ricardoPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,.55)}50%{box-shadow:0 0 0 9px rgba(0,212,255,0)}}         .ricardo-play.aguardando{animation:ricardoPulse 1.6s infinite}
 
         /* Responsivo */
         @media (max-width:1024px){
@@ -644,18 +644,18 @@
             <a href="https://www.95fmsume.com.br/" target="_blank" rel="noopener">95 FM Sumé<small>Ao vivo</small></a>
             <audio id="radioAudio2" preload="none" src="https://8101.brasilstream.com.br/stream"></audio>
         </div>
-        <div style="background:rgba(10,18,36,.92);border:1px solid rgba(0,212,255,.35);border-radius:16px;padding:10px 12px;max-width:300px;">
-            <a href="https://ricardotec.ismyradio.com" target="_blank" rel="noopener" style="color:#dff4ff;font-weight:800;text-decoration:none;">Rádio RicardoTec<small style="display:block;color:#7ee787;font-weight:700;">Ao vivo</small></a>
-            <div class="cstrEmbed" data-type="newStreamPlayer" data-publicToken="9a6bbeb8-7aa5-4046-887f-04cbc172a4a8" data-theme="light" data-color="6C2BDD" data-channelId="" data-rendered="false"><a href="https://www.caster.fm">Shoutcast Hosting</a> <a href="https://www.caster.fm">Stream Hosting</a> <a href="https://www.caster.fm">Radio Server Hosting</a></div><script src="//cdn.cloud.caster.fm//widgets/embed.js"></script>
+        <div class="radio-player" style="position:static;padding:5px 12px 5px 5px;gap:8px;"><span class="ricardo-play aguardando" id="ricardoPlay" title="Ouvir a Rádio RicardoTec ao vivo" aria-label="Ouvir a Rádio RicardoTec ao vivo">
             
-        </div>
-    </div>
-    <script>
-        (function(){
-            function setup(btnId,iconId,audioId,name){
-                var btn=document.getElementById(btnId),icon=document.getElementById(iconId),audio=document.getElementById(audioId);
-                btn.addEventListener('click',function(){
-                    document.querySelectorAll('audio').forEach(function(a){if(a!==audio&&!a.paused)a.pause();});
+            < div  class = " cstrEmbed"  data - type = " newStreamPlayer "  data - publicToken = "9a6bbeb8-7aa5-4046-887f-04cbc172a4a8"  data-theme = " light"  data -color = " 6C2BDD "  data - channelId = " "  data-rendered = " false " > <a href="https://www.caster.fm"> Hospedagem Shoutcast </a> <a href="https://www.caster.fm">  Hospedagem Stream </a> <a href="https://www.caster.fm"> Hospedagem de Servidor de Rádio </a> </div> < script src = " // cdn.cloud.caster.fm//widgets/embed.js " > </script>     
+            
+        </div>​​
+    </div>​​
+    < script >
+        ( função ( ) {
+            função  setup ( btnId , iconId , audioId , name ) {
+                var  btn = documento . getElementById ( btnId ) , ícone = documento . getElementById ( iconId ) , audio = document . getElementById ( audioId ) ;
+                btn.addEventListener ( ' click ' , function ( ) {
+                    document.querySelectorAll ( ' audio ' ) . forEach ( function ( a ) { if ( a ! == audio && ! a.paused ) a.pause ( ) ; } ) ;​​
                     document.querySelectorAll('.radio-btn i').forEach(function(i){if(i!==icon)i.className='fa-solid fa-play';});
                     if(audio.paused){audio.play();icon.className='fa-solid fa-pause';btn.setAttribute('aria-label','Pausar a '+name);}
                     else{audio.pause();icon.className='fa-solid fa-play';btn.setAttribute('aria-label','Ouvir a '+name+' ao vivo');}
@@ -663,7 +663,7 @@
                 audio.addEventListener('error',function(){icon.className='fa-solid fa-play';});
             }
             setup('radioBtn','radioIcon','radioAudio','Inspira FM');
-            setup('radioBtn2','radioIcon2','radioAudio2','95 FM Sumé');
+            setup('radioBtn2','radioIcon2','radioAudio2','95 FM Sumé');var rPlay=document.getElementById('ricardoPlay'),rIcon=document.getElementById('ricardoIcon'),rTocando=false,rFrame=null;function rAtualiza(){rIcon.className=rTocando?'fa-solid fa-pause':'fa-solid fa-play';rPlay.classList.toggle('aguardando',!rTocando);rPlay.title=rTocando?'Pausar a Rádio RicardoTec':'Ouvir a Rádio RicardoTec ao vivo';}function rPrepara(){rFrame=rPlay.querySelector('iframe');if(rFrame){rFrame.setAttribute('allow','autoplay');rFrame.title='Rádio RicardoTec ao vivo';try{rFrame.contentWindow.postMessage({type:'play'},'*');}catch(e){}}}var rTent=setInterval(function(){if(rPlay.querySelector('iframe')){clearInterval(rTent);rPrepara();}},500);setTimeout(function(){clearInterval(rTent);},15000);window.addEventListener('blur',function(){setTimeout(function(){if(rFrame&&document.activeElement===rFrame){rTocando=!rTocando;if(rTocando){document.querySelectorAll('audio').forEach(function(a){a.pause();});document.querySelectorAll('.radio-btn i').forEach(function(i){i.className='fa-solid fa-play';});}rAtualiza();window.focus();}},60);});['radioBtn','radioBtn2'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){if(rTocando&&rFrame){var s=rFrame.src;rFrame.src='about:blank';setTimeout(function(){rFrame.src=s;},80);rTocando=false;rAtualiza();}});});
         })();
     </script>
 
